@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>One Minute English - Web</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #121212; color: #f2f2f2; margin: 0; padding: 0; }
+        .container { max-width: 900px; margin: 0 auto; padding: 24px; }
+        h1 { margin-top: 0; }
+        label { display: block; margin-top: 16px; font-weight: bold; }
+        textarea, select, input[type=text], input[type=number] { width: 100%; padding: 10px; border: 1px solid #444; border-radius: 6px; background: #1e1e1e; color: #f2f2f2; }
+        input[type=file] { color: #f2f2f2; }
+        button { margin-top: 18px; padding: 12px 20px; border: none; border-radius: 6px; background: #0078d7; color: white; cursor: pointer; }
+        button:hover { background: #005bb5; }
+        .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; }
+        .notice { margin-top: 10px; padding: 12px; border-radius: 6px; background: #1f1f1f; }
+        .flash { margin-top: 16px; padding: 12px; border-radius: 6px; }
+        .flash.error { background: #7f1d1d; }
+        .flash.success { background: #16532b; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>One Minute English - Web</h1>
+        <p>Nhập văn bản tiếng Anh và chọn cấu hình. Sau đó mở trình duyệt điện thoại tới địa chỉ máy chủ PC của bạn.</p>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="flash {{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <form action="{{ url_for('generate') }}" method="post" enctype="multipart/form-data">
+            <label for="script_text">Nội dung script tiếng Anh</label>
+            <textarea id="script_text" name="script_text" rows="8" required></textarea>
+
+            <div class="row">
+                <div>
+                    <label for="max_chars">Max chars / slide</label>
+                    <input type="number" id="max_chars" name="max_chars" value="80" min="20" max="240" />
+                </div>
+                <div>
+                    <label for="gender">Giới tính giọng</label>
+                    <select id="gender" name="gender">
+                        <option value="female" selected>Female</option>
+                        <option value="male">Male</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="rate">Tốc độ đọc</label>
+                    <input type="number" id="rate" name="rate" value="150" min="50" max="300" />
+                </div>
+            </div>
+
+            <div class="row">
+                <div>
+                    <label for="aspect_ratio">Tỉ lệ khung hình</label>
+                    <select id="aspect_ratio" name="aspect_ratio">
+                        <option value="16:9" selected>16:9</option>
+                        <option value="9:16">9:16</option>
+                        <option value="3:4">3:4</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="split_mode">Split mode</label>
+                    <select id="split_mode" name="split_mode">
+                        <option value="auto" selected>Auto</option>
+                        <option value="paragraph">Paragraph</option>
+                        <option value="chars">Chars</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="text_position">Vị trí text</label>
+                    <select id="text_position" name="text_position">
+                        <option value="middle" selected>Middle</option>
+                        <option value="top">Top</option>
+                        <option value="bottom">Bottom</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="row">
+                <div>
+                    <label for="text_color">Màu chữ</label>
+                    <input type="text" id="text_color" name="text_color" value="#FFFFFF" placeholder="#FFFFFF" />
+                </div>
+                <div>
+                    <label for="background_image">Background ảnh (tùy chọn)</label>
+                    <input type="file" id="background_image" name="background_image" accept="image/png, image/jpeg" />
+                </div>
+            </div>
+
+            <button type="submit">Tạo video</button>
+        </form>
+
+        <div class="notice">
+            <strong>Lưu ý:</strong> Sau khi chạy, bạn có thể mở trình duyệt trên điện thoại và truy cập địa chỉ máy chủ PC (ví dụ <code>http://192.168.1.100:5000</code>).
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Video tạo xong</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #121212; color: #f2f2f2; margin: 0; padding: 0; }
+        .container { max-width: 800px; margin: 0 auto; padding: 24px; }
+        a.button { display: inline-block; margin-top: 16px; padding: 12px 20px; background: #0078d7; color: #fff; text-decoration: none; border-radius: 6px; }
+        a.button:hover { background: #005bb5; }
+        p { line-height: 1.6; }
+        code { background: #1f1f1f; padding: 4px 6px; border-radius: 4px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Hoàn thành!</h1>
+        <p>Video của bạn đã được tạo.</p>
+        <p><strong>Tên file:</strong> <code>{{ filename }}</code></p>
+        <a class="button" href="{{ download_url }}">Tải về video</a>
+        <p style="margin-top: 24px;">Nếu cần tạo video khác, quay lại <a href="{{ url_for('index') }}">trang chính</a>.</p>
+    </div>
+</body>
+</html>
